@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#54bde9">
+  <meta name="author" content="Shengyuan Guo">
+  <meta name="description" content="A student asks to use AirPods as hearing aids during an exam. Decide what to do, see how your choices play out, and explore a policy for college exams.">
+  <title>Can I Wear These? | Shengyuan Guo · INFO 355</title>
+  <link rel="icon" href="data:,">
+  <style>@font-face{font-family:"DM Sans";src:url("assets/sans.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("assets/bold.ttf") format("truetype");font-style:normal;font-weight:700 900;font-display:swap}
+@font-face{font-family:"DM Serif Text";src:url("assets/serif.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"DM Serif Text";src:url("assets/italic.ttf") format("truetype");font-style:italic;font-weight:400;font-display:swap}
+:root {
+  --paper:#faf9f4;
+  --white:#fffefa;
+  --ink:#182e2d;
+  --text:#303b39;
+  --muted:#576562;
+  --green:#14584e;
+  --orange:#df5423;
+  --accent:#ab3f19;
+  --line:#d8d9d0;
+  --soft:#e6eee8;
+  --serif:"DM Serif Text",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+  --wrap:72rem;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html {color:var(--ink);background:var(--paper);font-family:var(--sans);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,blockquote,ol,dl,dd,pre {margin:0}
+body {min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+::selection {background:#ffdabf;color:#1e352f}
+a {color:inherit;text-decoration-thickness:.075em;text-underline-offset:.21em}
+a,button,summary {touch-action:manipulation}
+button {color:inherit;font:inherit;cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible {outline:3px solid #ae3f0e;outline-offset:5px}
+[tabindex="-1"]:focus {outline:none}
+a:hover {color:var(--accent)}
+img {display:block;max-width:100%;height:auto}
+.skip {position:fixed;z-index:10;inset:.5rem auto auto 1rem;background:var(--ink);color:white;padding:.75rem 1.125rem;transform:translateY(-160%)}
+.skip:focus {transform:none}
+.wrap {margin-inline:auto;width:min(var(--wrap),89%)}
+.masthead {border-bottom:1px solid var(--line)}
+.head-in,.foot-in,.wordmark,.head-in nav,footer p,.eyebrow,.actions,.primary,.secondary {display:flex;align-items:center}
+.head-in,.foot-in {justify-content:space-between}
+.head-in {min-height:5rem;gap:1.25rem}
+.wordmark,.head-in nav a,.option,.primary,.secondary,.chapters a {text-decoration:none}
+.wordmark {gap:.75rem;font:400 1.62rem/1.12 var(--serif);letter-spacing:-.038em;white-space:nowrap}
+.wordmark:hover {color:var(--ink)}
+.sound {display:flex;align-items:center;justify-content:center;gap:3px;width:36px;height:36px}
+.sound i {width:3px;border-radius:4px;background:var(--orange);height:25%}
+.sound i:nth-child(2),.sound i:nth-child(6) {height:48%}
+.sound i:nth-child(3) {height:82%}
+.sound i:nth-child(4) {height:100%}
+.sound i:nth-child(5) {height:69%}
+.head-in nav {gap:clamp(1.5rem,3.1vw,3rem)}
+.head-in nav a {font-size:1rem;display:flex;align-items:center;position:relative;min-height:2.9rem;color:var(--muted)}
+.head-in nav a[aria-current],.head-in nav a:hover {color:var(--ink)}
+.head-in nav a[aria-current] {font-weight:700}
+.head-in nav a[aria-current]::after {content:"";position:absolute;inset:auto 0 .07rem;height:3px;background:var(--orange);border-radius:2px}
+main {flex:1;display:flex;flex-direction:column}
+#story {display:flex;flex:1;align-items:center}
+.canvas {display:grid;grid-template-columns:.93fr 1fr;gap:clamp(3rem,5.7vw,5.5rem);align-items:center;padding-block:clamp(2.15rem,5vh,4.75rem)}
+.portrait {position:relative;border-radius:1.05rem;overflow:hidden;isolation:isolate;background:#c99456;width:100%;height:clamp(32.5rem,calc(100svh - 14.3rem),41rem)}
+.portrait img {width:100%;height:100%;object-fit:cover;object-position:49% 38%}
+.outcome .portrait img {object-position:50% 50%}
+.eyebrow,.byline,.credit {font-size:.83rem;letter-spacing:.105em;text-transform:uppercase;font-weight:700}
+.eyebrow {color:var(--accent);gap:.82rem;line-height:1.5}
+.progress {display:inline-flex;gap:4px}
+.progress i,.dash {display:block;width:1.72rem;height:4px;background:var(--orange);border-radius:1rem}
+.progress:not(.two) i:last-child {background:#d8dad1}
+h1,h2,h3 {font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1 {font-size:clamp(3.15rem,5.25vw,4.65rem);line-height:1.08;letter-spacing:-.048em;margin:1rem 0 1.22rem}
+h1 em {color:var(--green);white-space:nowrap}
+.decision h1 em {position:relative}
+.decision h1 em::after {content:"";position:absolute;inset:auto -2% -.084em 0;height:.095em;transform:rotate(-2deg);border-top:.063em solid var(--orange);border-radius:49%}
+.decision .lead,.deck {font-size:clamp(1.1rem,1.4vw,1.27rem);line-height:1.55;color:var(--text);text-wrap:pretty}
+blockquote {margin:1.25rem 0 1.95rem;padding:.05rem 0 .05rem 1.12rem;border-left:3px solid var(--orange);font:italic 400 clamp(1.32rem,1.76vw,1.6rem)/1.37 var(--serif);color:var(--green);text-wrap:pretty}
+.prompt,.reflection h2,.chapters h2,.compare h3 {font:700 1.148rem/1.36 var(--sans);letter-spacing:-.02em}
+.prompt {margin-bottom:.98rem}
+.options {display:grid;gap:.72rem}
+.option {display:flex;align-items:center;gap:1.05rem;min-height:4.25rem;border:1.25px solid #c9d1ca;border-radius:.84rem;padding:.86rem 1.08rem;color:var(--ink);background:var(--white);line-height:1.36;font-size:clamp(1rem,1.205vw,1.115rem);font-weight:700;transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s}
+.letter {display:grid;place-items:center;flex:0 0 2.08rem;height:2.08rem;border-radius:50%;background:var(--soft);color:var(--green);font-size:.94rem;transition:color .16s,background-color .16s}
+.option:hover,.option:focus-visible {background:#ecf3ed;border-color:var(--green);color:var(--green);box-shadow:0 3px 0 #1f4f4114;transform:translateY(-1px)}
+.option:is(:hover,:focus-visible) .letter {background:var(--green);color:white}
+.option:active {box-shadow:none;transform:none}
+.followup h1 {font-size:clamp(2.75rem,4.36vw,3.95rem);line-height:1.06}
+.followup blockquote {margin-bottom:1.65rem}
+.minor {font-size:.95rem;color:var(--muted);margin-top:1.55rem}
+.actions {flex-wrap:wrap;gap:.9rem}
+.primary,.secondary {min-height:3.175rem;font-weight:700;line-height:1.3;border-radius:.72rem;justify-content:center;padding:.8rem 1.2rem}
+.primary {background:var(--green);color:white;border:1px solid var(--green)}
+.secondary {color:var(--green);border:1px solid #abbfb6}
+.primary:hover {background:var(--ink);color:white}
+.secondary:hover {background:var(--soft);color:var(--green)}
+.reflection {border-top:1px solid var(--line);margin:1.5rem 0 1.65rem;padding-top:1.35rem}
+.reflection p {font-size:1.08rem;color:var(--text);line-height:1.58;margin-top:.54rem}
+.foot-in {border-top:1px solid var(--line);padding-block:1.3rem;gap:.5rem;min-height:4.25rem}
+footer p {gap:.65rem;color:var(--muted);font-size:.92rem}
+footer strong {color:var(--ink)}
+footer span {font-weight:700;color:var(--accent)}
+.reading {padding-block:clamp(2.2rem,5vw,4rem) 4rem}
+.policy-intro {display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;padding-bottom:3.1rem;border-bottom:1px solid var(--line)}
+.policy-intro h1,.references h1 {font-size:clamp(3rem,5.2vw,4.6rem)}
+.policy-intro img {width:100%;border-radius:1rem}
+.byline {text-transform:none;letter-spacing:0;color:var(--muted);margin-top:1.6rem;font-size:.94rem}
+.columns {display:grid;grid-template-columns:minmax(12.5rem,24%) minmax(0,46.5rem);gap:clamp(2rem,5.75vw,5.5rem);margin-top:3rem}
+.chapters {position:sticky;top:2rem;display:grid;gap:.3rem;align-self:start;justify-items:start}
+.chapters h2 {margin:0 0 .75rem;font-size:1.125rem}
+.chapters a,.chapters button {display:block;font-size:1rem;line-height:1.5;padding:.37rem 0;color:var(--green)}
+.chapters a:hover,.chapters a:focus-visible {text-decoration:underline}
+.chapters button {border:0;background:none;margin-top:1rem;border-top:1px solid var(--line);font-weight:700;padding:1.1rem 0 .5rem}
+.chapters button:hover {color:var(--accent)}
+article section,.bibliography li {scroll-margin-top:2rem}
+article section+section {border-top:1px solid var(--line);margin-top:2.4rem;padding-top:2.2rem}
+article h2 {font-size:clamp(2rem,3.1vw,2.7rem);letter-spacing:-.036em;line-height:1.13;margin:0 0 1rem}
+article p,article dd,.thanks {font-size:1.125rem;line-height:1.69;color:var(--text);text-wrap:pretty}
+article p+p {margin-top:1.02rem}
+article strong {color:var(--ink)}
+.cite {font:700 .88em var(--sans);color:var(--green);text-decoration:none;white-space:nowrap}
+.cite:hover {text-decoration:underline}
+.compare {padding:1.75rem 1.9rem;margin-block:1.55rem;background:var(--soft);border-radius:1rem;break-inside:avoid}
+.compare h3 {margin-bottom:.75rem}
+dt {font-weight:700;line-height:1.4;font-size:1.05rem;padding-top:.75rem}
+dd {margin-top:.15rem}
+article dd {font-size:1.04rem;line-height:1.52}
+dd+dt {border-top:1px solid #c6d3c9;margin-top:.9rem}
+.sample {margin-top:1.65rem}
+.sample small {display:block;font:700 .9rem/1.4 var(--sans);margin-top:.7rem;color:var(--muted)}
+.reading .actions {margin-top:2.5rem}
+.references {max-width:53rem}
+.references h1 {margin-bottom:1rem}
+.references .deck {max-width:44rem}
+.bibliography {counter-reset:citation;list-style:none;padding:0;margin:2.5rem 0 2rem}
+.bibliography li {border-top:1px solid var(--line);padding:1.55rem 0;display:grid;grid-template-columns:2.9rem minmax(0,1fr);counter-increment:citation;break-inside:avoid}
+.bibliography li::before {content:"[" counter(citation) "]";font-weight:700;color:var(--accent);margin-top:.12rem}
+.bibliography li:target {background:var(--soft);box-shadow:1rem 0 var(--soft),-1rem 0 var(--soft)}
+.bibliography h2 {font:700 1.13rem/1.39 var(--sans);text-wrap:pretty;letter-spacing:-.01em;overflow-wrap:anywhere}
+.bibliography h2 a {color:var(--green);text-decoration-color:#6a9e8e}
+.bibliography h2 a:hover {color:var(--accent)}
+.bibliography p {color:var(--muted);line-height:1.55;margin-top:.46rem;font-size:1rem;overflow-wrap:anywhere}
+.bibliography li:last-child {border-bottom:1px solid var(--line)}
+.credit {color:var(--accent)}
+.thanks {margin-top:.55rem;font-size:1rem}
+.licenses {font-size:.92rem;color:var(--muted);margin-top:1.1rem}
+.licenses summary {cursor:pointer}
+.licenses pre {white-space:pre-wrap;overflow-wrap:anywhere;margin-top:1rem;font:400 .88rem/1.5 var(--sans)}
+@media (min-width:901px) and (max-height:810px) {
+  .head-in {min-height:4.25rem}
+  .canvas {padding-block:1.8rem}
+  .portrait {height:clamp(31rem,calc(100svh - 12rem),39rem)}
+  .foot-in {min-height:3.5rem;padding-block:1rem}
+  .option {min-height:3.75rem;padding-block:.7rem}
+  .decision h1 {margin:.7rem 0 1rem}
+  blockquote {margin:1rem 0 1.42rem}
+  .prompt {margin-bottom:.76rem}
+  .options {gap:.6rem}
+}
+@media (max-width:1050px) {
+  .canvas {grid-template-columns:.9fr 1.05fr;gap:2.4rem}
+  .portrait {max-height:37rem}
+  .wrap {width:91%}
+  .option {gap:.75rem;font-size:1rem;padding-inline:.85rem}
+  .policy-intro {grid-template-columns:1.25fr 1fr}
+}
+@media (max-width:850px) {
+  .wrap {width:min(89%,42rem)}
+  .canvas,.policy-intro,.columns {grid-template-columns:minmax(0,1fr);gap:2rem}
+  .canvas {padding-block:1.55rem 2.5rem}
+  .portrait {height:clamp(13rem,44vw,21rem);border-radius:.9rem}
+  .portrait img {object-position:49% 33%}
+  .outcome .portrait img {object-position:50% 52%}
+  .head-in {min-height:4.55rem}
+  .head-in nav {gap:1.22rem}
+  h1,.policy-intro h1,.references h1 {font-size:clamp(2.55rem,8.15vw,3.9rem)}
+  .followup h1 {font-size:clamp(2.45rem,7.7vw,3.65rem)}
+  .option {min-height:3.95rem}
+  .policy-intro {padding-bottom:1.8rem}
+  .policy-intro img {max-height:20rem;object-fit:cover}
+  .columns {margin-top:1.7rem}
+  .chapters {display:flex;flex-wrap:wrap;column-gap:1.25rem;row-gap:.15rem}
+  .chapters h2 {width:100%;margin-bottom:.45rem}
+  .chapters a,.chapters button {padding:.27rem 0}
+  .chapters button {border:0;margin:0}
+  .reading {padding-block:2.25rem}
+  .foot-in {flex-wrap:wrap}
+}
+@media (max-width:600px) {
+  .head-in {flex-direction:column;gap:.65rem;padding-top:1.05rem}
+  .wordmark {font-size:1.4rem;gap:.58rem}
+  .sound {height:29px;gap:2px;width:29px}
+  .head-in nav {gap:1.85rem}
+  .head-in nav a {min-height:2.7rem;font-size:.95rem}
+  .head-in nav a[aria-current]::after {bottom:-1px}
+  .canvas {padding-top:1.2rem;gap:1.5rem}
+  .portrait {height:clamp(11.5rem,54vw,18.5rem)}
+  .eyebrow {font-size:.78rem}
+  .decision h1 {margin:.65rem 0 .9rem;font-size:clamp(2.23rem,10.7vw,3.55rem)}
+  .decision .lead,.deck {font-size:1.066rem;line-height:1.5}
+  blockquote {font-size:1.24rem;line-height:1.36;margin:1rem 0 1.45rem;padding-left:.9rem}
+  .option {font-size:1rem;gap:.8rem;min-height:3.85rem;padding:.85rem}
+  .options {gap:.65rem}
+  .letter {flex-basis:1.9rem;height:1.9rem;font-size:.91rem}
+  .actions {gap:.7rem}
+  .actions a {font-size:1rem;padding:.88rem 1rem}
+  .foot-in {flex-direction:column;align-items:flex-start;gap:.35rem}
+  .foot-in p {font-size:.85rem}
+  .policy-intro {gap:1.35rem}
+  .byline {font-size:.84rem}
+  .references h1,.policy-intro h1 {font-size:clamp(2.42rem,11.2vw,3.5rem);margin:.7rem 0 1rem}
+  article p {font-size:1.066rem}
+  .compare {padding:1.25rem}
+  .bibliography li {grid-template-columns:2rem minmax(0,1fr)}
+  .bibliography h2 {font-size:1.06rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  * {transition:none!important}
+  .option:hover,.option:focus-visible {transform:none}
+}
+@media print {
+  @page {size:auto;margin:16mm 17mm}
+  html,body,main {display:block;color:#162825;background:#fff;min-height:auto}
+  #story,.skip,.masthead,aside,.actions,.licenses,footer {display:none!important}
+  #brief,#references,.columns,.policy-intro {display:block!important;margin:0;padding:0;max-width:none;width:100%}
+  .policy-intro img {display:none}
+  .policy-intro {border:none}
+  .policy-intro h1,.references h1 {font-size:30pt;margin:6pt 0}
+  .policy-intro::before {content:"CAN I WEAR THESE?  /  INFO 355";font:700 10pt var(--sans);display:block;margin-bottom:8pt}
+  .deck {font-size:12pt}
+  .byline {margin:8pt 0 14pt}
+  article section+section {border:0;padding:0;margin-top:14pt}
+  article h2 {font-size:18pt;margin:10pt 0 5pt;break-after:avoid}
+  article p,.compare dd,.compare dt,article .sample,.thanks {font-size:11pt;line-height:1.45;orphans:3;widows:3}
+  article p+p {margin-top:7pt}
+  .compare {margin:10pt 0;padding:10pt 12pt;border:1px solid #b0beba}
+  #references {break-before:page}
+  .bibliography {margin:6pt 0 10pt}
+  .bibliography li {padding:4pt 0;grid-template-columns:25pt 1fr}
+  .bibliography h2 {font-size:10.5pt}
+  .bibliography p {font-size:9.5pt;line-height:1.32;margin-top:3pt}
+  .bibliography h2 a::after {content:" " attr(href);display:block;font:400 9pt var(--sans);margin-top:2pt}
+  .bibliography a,.cite {color:#162825;text-decoration:none}
+  .references .thanks {margin-top:3pt;font-size:10pt}
+  .references h1 {font-size:24pt}
+  .references .deck {font-size:10.5pt;max-width:none}
+  #proposal {break-before:page}
+}
+
+  @font-face {
+  font-family:"Jersey 10";
+  font-weight:400;
+  font-display:swap;
+  src:url("assets/jersey.ttf") format("truetype");
+}
+
+.landscape {position:fixed;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;background:#74d1f5 url("assets/valleypixel.webp") center/100% 100% no-repeat}
+.book,.nameplate canvas,.breeze canvas,.glint canvas {image-rendering:pixelated}
+.breeze canvas {position:absolute;top:-3vh;animation:tumble var(--duration) steps(110) var(--delay) infinite}
+@keyframes tumble {
+  0% {transform:translate(0,-5vh) rotate(0deg)}
+  28% {transform:translate(var(--sway),28vh) rotate(85deg)}
+  50% {transform:translate(0,53vh) rotate(200deg)}
+  74% {transform:translate(calc(var(--sway) * 1.2),75vh) rotate(130deg)}
+  100% {transform:translate(0,108vh) rotate(315deg)}
+}
+@media screen {
+  :root {
+    --ink:#492533;
+    --text:#462e32;
+    --muted:#674133;
+    --green:#305d36;
+    --accent:#873e21;
+    --orange:#b65125;
+    --soft:#fce2a5;
+    --line:#d8a065;
+    --paper:#ffedc3;
+    --cream:#fff5d3;
+    --wood:#d47836;
+    --edge:#502537;
+    --pixel:"Jersey 10",var(--sans);
+    --wrap:69rem;
+  }
+  html {background:#83d7ff}
+  .masthead,main,footer {position:relative}
+  .masthead {border:0;margin:0 auto;width:100%}
+  .wrap {width:min(var(--wrap),85%)}
+  .head-in {padding:clamp(1.1rem,4.4vh,3.2rem) 0 1.3rem;min-height:0;gap:1rem}
+  .wordmark {font:400 clamp(2.2rem,3.5vw,3.1rem)/.96 var(--pixel);color:var(--cream);letter-spacing:.005em;gap:.75rem;text-shadow:0 -3px #48263a,0 4px #48263a,3px 0 #48263a,-3px 0 #48263a,-2px -2px #48263a,2px -2px #48263a,2px 2px #48263a,-2px 2px #48263a,3px 5px #48263a,-3px 5px #48263a,0 6px #48263a}
+  .wordmark:hover {color:white}
+  .book {width:3.42rem;flex:none;filter:drop-shadow(0 2px 0 #512d39)}
+  .toolbar,.head-in nav {display:flex;align-items:center;gap:.72rem}
+  .head-in nav a,#motion,.primary,.secondary,.nameplate {
+    font:400 1.62rem/1 var(--pixel);
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffda87;
+    border:3px solid var(--edge);
+    border-radius:6px;
+    box-shadow:inset 0 3px #fff0b3,inset 3px 0 #f5ae57,inset -3px 0 #e69747,inset 0 -4px #da8134,0 3px var(--edge);
+    color:#502935;
+    text-shadow:0 1px #fff2a7;
+    padding:.48rem 1.17rem .62rem;
+    min-height:2.85rem;
+    transition:transform 90ms steps(2);
+  }
+  .head-in nav a[aria-current],.primary {
+    background:#588738;
+    box-shadow:inset 0 3px #c4e175,inset 3px 0 #97c550,inset -3px 0 #508438,inset 0 -4px #42713b,0 3px var(--edge);
+    color:#fffcdf;
+    text-shadow:1px 2px #305639,-1px 1px #305639,1px -1px #41682e;
+    font-weight:400;
+  }
+  .head-in nav a[aria-current]::after {content:none}
+  .head-in nav a:hover,#motion:hover,.primary:hover,.secondary:hover {filter:brightness(1.075);transform:translateY(-2px)}
+  .head-in nav a:active,#motion:active,.primary:active,.secondary:active {transform:translateY(2px)}
+  #motion {width:3.12rem;padding:0;height:3.05rem;flex:none}
+  #motion span {width:1rem;height:1.1rem;margin-bottom:2px;border-inline:.345rem solid var(--edge)}
+  .still #motion span {border:0;background:var(--edge);clip-path:polygon(10% 0,40% 0,40% 13%,60% 13%,60% 25%,80% 25%,80% 37%,100% 37%,100% 63%,80% 63%,80% 75%,60% 75%,60% 87%,40% 87%,40% 100%,10% 100%)}
+  #story {padding:1.15rem 0 1.3rem}
+  .panel {
+    border:4px solid #894023;
+    position:relative;
+    border-radius:5px;
+    background-color:var(--paper);
+    background-image:linear-gradient(110deg, #fff6d855,transparent 50%),linear-gradient(#ffefc7,#ffe9b8);
+    box-shadow:inset 0 0 0 3px #ffd68a,inset 0 0 0 6px #ffdf9d,0 0 0 4px #ffc25c,0 0 0 8px #dd8037,0 0 0 11px #692f26,0 0 0 14px #3c2232,0 6px 0 13px #361d29,0 17px 0 11px #40213238;
+  }
+  .tacks {position:absolute;inset:0;pointer-events:none}
+  .tacks i {position:absolute;width:13px;height:13px;background:#fdc55d;border:2px solid #6e3225;border-radius:3px;box-shadow:inset 2px 2px #fff4ac,inset -2px -2px #ae5425}
+  .tacks i:nth-child(1),.tacks i:nth-child(2) {top:-13px}
+  .tacks i:nth-child(3),.tacks i:nth-child(4) {bottom:-13px}
+  .tacks i:nth-child(odd) {left:-13px}
+  .tacks i:nth-child(even) {right:-13px}
+  .canvas {grid-template-columns:.89fr 1.105fr;gap:clamp(1.7rem,3.2vw,3.1rem);padding:clamp(1.25rem,1.95vw,1.87rem) clamp(1.6rem,2.95vw,2.5rem) clamp(1.25rem,1.95vw,1.87rem) clamp(1.25rem,1.95vw,1.87rem)}
+  .decision {padding:clamp(.5rem,1vh,.95rem) 0;min-width:0}
+  .portrait,.desk-art {background:#c37339;overflow:visible;border-radius:3px;position:relative;border:4px solid #532831;box-shadow:0 0 0 3px #e79243,0 0 0 5px #9b4a26,0 3px 0 5px #ffcf75}
+  .portrait {isolation:auto;align-self:stretch;height:auto;min-height:clamp(29rem,60svh,36rem);max-height:none}
+  .picture,.desk-art {overflow:hidden;isolation:isolate}
+  .picture {position:absolute;inset:0;container-type:size}
+  .artboard {position:absolute;width:max(100cqw,80.04cqh);aspect-ratio:1122/1402;top:37%;left:50%;transform:translate(-50%,-37%)}
+  .outcome .artboard {aspect-ratio:1533/1026;width:max(100cqw,149.42cqh);top:50%;transform:translate(-50%,-50%)}
+  .artboard img {position:absolute;width:100%;height:100%;inset:0}
+  .portrait .blink {clip-path:polygon(41.8% 29.8%,53% 29.5%,56% 28%,64.3% 27%,65% 33.4%,55% 34%,52% 35.5%,42.8% 35.6%);opacity:0;animation:blink 8s step-end infinite}
+  .window-leaves {position:absolute;inset:0 85% 64% 0;overflow:hidden}
+  .window-leaves i {position:absolute;background:#96bd38;width:7%;aspect-ratio:1.75;box-shadow:2px 2px #508237,-2px 0 #c0e360;animation:glide 6s steps(48) infinite;opacity:0}
+  .window-leaves i:nth-child(2) {animation-delay:-2.4s;background:#e2ef79}
+  .window-leaves i:nth-child(3) {animation-delay:-4s;animation-duration:9s}
+  .second-hand {position:absolute;top:9.15%;left:89.46%;width:.45%;height:5.1%;background:#bd4b2d;transform-origin:50% 0;animation:tick 60s steps(60) infinite;box-shadow:0 -2px #bd4b2d}
+  .beam {position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,transparent 15%,#fff3a633 23%,#fffcbb13 28%,#ffed8040 35%,transparent 36%);background-size:200% 140%;mix-blend-mode:screen;animation:sun 9s ease-in-out infinite alternate}
+  .glint {position:absolute;inset:0;pointer-events:none}
+  .glint canvas {position:absolute;width:4.8%;top:34.3%;left:34.6%;animation:twinkle 4.7s steps(5) infinite;opacity:0}
+  .glint canvas:nth-child(2) {top:16.8%;left:34.7%;width:3.7%;animation-delay:-1.6s}
+  .glint canvas:nth-child(3) {top:38%;left:9.75%;width:3.6%;animation-delay:-.6s}
+  .desk-art .glint canvas,.outcome .glint canvas {top:25.9%;left:31.5%;width:3.8%}
+  .desk-art .glint canvas:nth-child(2),.outcome .glint canvas:nth-child(2) {top:34%;left:64%}
+  .desk-art .glint canvas:nth-child(3),.outcome .glint canvas:nth-child(3) {top:59%;left:60.7%;width:2.65%}
+  .outcome :is(.window-leaves,.second-hand,.nameplate,.blink) {display:none}
+  .nameplate {position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);font-size:1.8rem;gap:.55rem;padding:.28rem 1.4rem .48rem;min-height:2.6rem}
+  .nameplate canvas {width:1.65rem}
+  .eyebrow {gap:.72rem;font-weight:700;color:var(--accent);letter-spacing:.085em;font-size:.84rem}
+  .progress {gap:5px}
+  .progress i,.dash {border-radius:0;background:#72a634;border:2px solid #6d4520;box-shadow:inset 0 2px #b9d95b;width:1.45rem;height:.78rem}
+  .progress:not(.two) i:last-child {background:#ffdb8f;border-color:#aa6b39;box-shadow:inset 0 2px #dca25e}
+  .dash {width:.75rem;transform:rotate(45deg);margin-left:.18rem}
+  h1,h2,.prompt,.reflection h2,.chapters h2,.compare h3 {font:400 2.1rem/1 var(--pixel);letter-spacing:.002em}
+  h1,.policy-intro h1,.references h1 {font-size:clamp(3.65rem,5.6vw,5rem);line-height:.96;letter-spacing:0;margin:.62rem 0 .9rem;text-shadow:0 3px #ffcf7f}
+  .followup h1 {font-size:clamp(3rem,4.6vw,4rem);line-height:.96}
+  h1 em {font-style:normal;color:var(--green)}
+  .decision h1 em::after {content:none}
+  .lead,.decision .lead,.deck {font-size:clamp(1.06rem,1.35vw,1.21rem);line-height:1.48}
+  .decision blockquote,blockquote.sample {position:relative;background:#fffae0;border:2px solid #bf7840;box-shadow:0 3px #e7b071;border-radius:5px;font:700 clamp(1.05rem,1.29vw,1.19rem)/1.43 var(--sans);padding:.78rem 1.02rem;color:#603422;margin:1.05rem 0 1.28rem}
+  .decision blockquote:before {position:absolute;content:"";width:.83rem;height:.83rem;left:-.58rem;top:calc(50% - .4rem);background:#fffae0;border:solid #bf7840;border-width:0 0 2px 2px;transform:rotate(45deg)}
+  .prompt {font-size:1.98rem;margin:0 0 .8rem}
+  .options {gap:.78rem}
+  .option {position:relative;border:2px solid #884521;border-radius:5px;min-height:3.62rem;background:#ffda86;padding:.5rem .95rem .63rem .78rem;gap:.84rem;box-shadow:inset 0 3px #fff2b2,inset 3px 0 #fff2b2,inset -3px -4px #f2a44d,0 3px #8b452c;font-size:clamp(1rem,1.19vw,1.075rem);transition:none}
+  .letter {font:400 1.52rem/.9 var(--pixel);border:2px solid #68362b;color:#fff5ce;background:#a85430;box-shadow:inset 0 2px #e08a3c,0 2px #ffc66a;flex-basis:1.9rem;height:1.9rem;border-radius:3px;transition:none}
+  .option:hover,.option:focus-visible {background:#ffedac;box-shadow:inset 0 3px #fff8cf,inset 3px 0 #fff8cf,inset -3px -4px #ebb457,0 3px #764424;color:#432736;border-color:#733722;transform:translateY(-1px)}
+  .option:is(:hover,:focus-visible) .letter {background:var(--green);box-shadow:inset 0 2px #7ba042,0 2px #f8b753}
+  .option:active {transform:translateY(2px);box-shadow:inset 3px 3px #eca353,0 1px #884521}
+  .primary,.secondary {font-size:1.45rem;padding-inline:1.1rem;min-height:3.1rem}
+  .secondary:hover {background:#ffed9c;color:var(--ink)}
+  .primary:hover {background:#679f3b}
+  .reflection {margin:1.25rem 0 1.5rem}
+  .reflection h2,.chapters h2 {font-size:1.92rem}
+  .minor a {font-weight:700}
+  .outcome .minor,#evidence .minor {display:flex;flex-wrap:wrap;gap:.7rem 1.35rem}
+  .outcome .minor {margin-top:1rem}
+  .foot-in {width:fit-content;max-width:90%;margin:1.3rem auto clamp(1.1rem,4.1vh,2.7rem);min-height:0;justify-content:center;gap:1.1rem;padding:.58rem 1.15rem;background:#382128e8;border-radius:5px;border:2px solid #452438;box-shadow:inset 0 0 0 1px #c9895280}
+  footer p {font-size:.89rem;line-height:1.3;color:#fff3cf}
+  footer strong {color:#fff3cf}
+  footer span {color:#ffc161}
+  footer p+p {padding-left:1.1rem;border-left:1px solid #eecfa18c}
+  .reading {width:min(84%,var(--wrap));padding:clamp(1.5rem,4vw,3.5rem);margin-block:1.6rem 1.5rem}
+  .reading .eyebrow {font-size:.82rem}
+  .policy-intro {gap:clamp(2.2rem,4.2vw,4.4rem);padding-bottom:2.5rem;border-bottom:2px dashed var(--line)}
+  .policy-intro h1,.references h1 {font-size:clamp(3.6rem,5.18vw,4.85rem)}
+  .policy-intro img {border-radius:0;max-height:none}
+  .byline {margin-top:1.3rem}
+  .chapters a,.chapters button,.cite,.bibliography h2 a {color:#285b36}
+  .chapters a:hover,.chapters button:hover,.cite:hover {color:#813723}
+  .chapters a[aria-current] {font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+  .columns {margin-top:2.25rem;gap:clamp(1.6rem,3.8vw,3.5rem)}
+  article h2 {font-size:clamp(2.2rem,3.55vw,3rem);margin-bottom:.8rem}
+  article p,article dd,.thanks {font-size:1.09rem}
+  article section+section {border-top:2px dashed var(--line)}
+  .compare {border-radius:4px;background:var(--cream);border:2px solid #c8844d;box-shadow:3px 3px #e9b46d}
+  .compare h3 {font-size:1.8rem}
+  .evidence-game {padding:clamp(.9rem,2vw,1.45rem)}
+  .reports {display:flex;gap:.6rem;flex-wrap:wrap}
+  .evidence-game button {min-height:2.8rem;border:2px solid #753d29;border-radius:4px;background:#ffecb6;box-shadow:inset 0 3px #fff7d8,0 3px #a96630;padding:.48rem .88rem;color:#462839}
+  .reports button {font:400 1.55rem/1 var(--pixel)}
+  .evidence-game button:hover {background:#ffda85}
+  .evidence-game button[aria-pressed="true"] {color:#fffbe3;background:#315b36;border-color:#223d2b;box-shadow:inset 0 3px #678741,0 3px #223d2b}
+  #observation {margin:1.15rem 0;line-height:1.5}
+  .evidence-game fieldset {margin:0;padding:0;border:0;min-inline-size:0}
+  .evidence-game legend {font:400 1.85rem/1.1 var(--pixel);padding:0}
+  .evidence-game fieldset button {display:block;width:100%;text-align:left;font-size:1rem;font-weight:700;line-height:1.38;margin-top:.72rem;padding:.65rem .82rem}
+  .evidence-game .feedback:not(:empty) {margin-top:1.24rem;border-left:4px solid #315b36;background:#e8efca;color:#243522;padding:.85rem 1rem;line-height:1.55;font-size:1.04rem;scroll-margin-bottom:1.5rem}
+  dd+dt {border-color:var(--line)}
+  .bibliography h2 {font:700 1.12rem/1.4 var(--sans)}
+  .bibliography h2 a {text-decoration-color:#6c8a48}
+  .references {max-width:58rem}
+  .bibliography li:target {box-shadow:0 0 0 .34rem var(--soft)}
+  a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #113c69;outline-offset:4px}
+}
+@keyframes blink {
+  0%, 27%, 66%, 70%, 100% {opacity:0}
+  25.2%, 64.3%, 68.6% {opacity:1}
+}
+@keyframes glide {
+  0% {left:63%;top:9%;opacity:0;transform:rotate(-30deg)}
+  14% {opacity:1}
+  35% {left:82%;top:34%;transform:rotate(40deg)}
+  66% {left:23%;top:70%;transform:rotate(145deg)}
+  84% {opacity:1}
+  100% {left:55%;top:98%;opacity:0;transform:rotate(290deg)}
+}
+@keyframes tick {from {transform:rotate(15deg)}to {transform:rotate(375deg)}}
+@keyframes sun {0% {background-position:0% 50%;opacity:.3}100% {background-position:39% 42%;opacity:.88}}
+@keyframes twinkle {
+  0%,36%,61%,100% {opacity:0;transform:scale(.3)}
+  44% {opacity:1;transform:scale(1.13)}
+  52% {opacity:.85;transform:scale(.7)}
+}
+@media screen and (min-width:851px) and (max-height:815px) {
+  .head-in {padding:1.25rem 0 1.2rem}
+  #story {padding:.95rem 0 1.1rem}
+  .canvas {padding:1.33rem 1.95rem 1.33rem 1.33rem;gap:2.35rem}
+  .portrait {min-height:27rem}
+  .decision {padding:.22rem 0}
+  .decision h1 {font-size:clamp(3.3rem,5.3vw,4.35rem);margin:.52rem 0 .57rem}
+  .followup .decision h1 {font-size:clamp(2.8rem,4.2vw,3.7rem)}
+  .decision .lead {font-size:1.085rem}
+  .decision blockquote {font-size:1.055rem;margin:.85rem 0 .94rem;padding:.64rem 1rem}
+  .prompt {font-size:1.85rem;margin-bottom:.55rem}
+  .options {gap:.67rem}
+  .option {min-height:3.28rem;padding:.39rem .78rem .52rem}
+  .foot-in {margin:1.1rem auto 1rem;padding:.46rem 1.15rem}
+}
+@media screen and (min-width:851px) and (max-height:580px) {
+  .chapters {position:static}
+}
+@media screen and (max-width:1090px) {
+  .wrap:not(.foot-in) {width:89%}
+  .canvas {grid-template-columns:.85fr 1.08fr;gap:1.72rem;padding:1.17rem 1.48rem 1.17rem 1.17rem}
+  .portrait {min-height:25rem}
+  .decision h1 {font-size:clamp(3rem,5.8vw,4.1rem)}
+  .followup .decision h1 {font-size:3rem}
+  .toolbar,.head-in nav {gap:.6rem}
+  .head-in nav a {font-size:1.45rem;padding:.44rem .86rem .6rem;min-height:2.7rem}
+  .option {gap:.76rem;line-height:1.3;font-size:1rem;padding-inline:.68rem}
+  #motion {min-height:2.7rem;width:2.83rem;height:2.85rem}
+  .book {width:2.84rem}
+  .landscape {background-size:cover}
+}
+@media screen and (max-width:850px) {
+  .wrap:not(.foot-in) {width:min(87%,39rem)}
+  .head-in {flex-wrap:wrap;justify-content:center;gap:1.1rem;padding-top:1.2rem;min-height:0}
+  .canvas {grid-template-columns:1fr;gap:1.4rem;padding:1.18rem 1.24rem 1.4rem}
+  .portrait {height:clamp(11.5rem,40vw,17.5rem);min-height:0}
+  .nameplate {bottom:-.62rem;padding:.18rem .9rem .36rem;min-height:2rem;font-size:1.45rem}
+  .nameplate canvas {width:1.31rem}
+  .decision {padding:0}
+  .decision h1,.followup .decision h1 {font-size:clamp(2.85rem,8.3vw,3.9rem);margin:.5rem 0 .65rem}
+  .decision blockquote:before {display:none}
+  .decision blockquote {margin:.94rem 0 1.14rem;font-size:1.06rem;line-height:1.42}
+  .option {min-height:3.4rem}
+  .foot-in {gap:.86rem}
+  .policy-intro {grid-template-columns:1fr;gap:1.6rem;padding-bottom:2rem}
+  .reading {padding:1.5rem 1.4rem 2rem}
+  .chapters h2 {margin-bottom:.4rem}
+  .landscape {background-size:auto 100%;background-position:40% center}
+  .head-in {flex-direction:column}
+}
+@media screen and (max-width:600px) {
+  .wrap:not(.foot-in) {width:calc(100% - 3.35rem)}
+  .head-in {padding:1rem 0 .9rem;gap:.99rem}
+  .wordmark {font-size:2.3rem;gap:.45rem}
+  .book {width:2.55rem}
+  .toolbar,.head-in nav {gap:.41rem}
+  .toolbar {width:100%;justify-content:center}
+  .head-in nav a,#motion {font-size:clamp(1.1rem,5.4vw,1.45rem);min-height:2.38rem;padding:.26rem .62rem .4rem;white-space:nowrap;border-width:2px;border-radius:4px}
+  #motion {height:2.38rem;width:2.44rem}
+  #motion span {width:.8rem;height:.92rem;border-inline-width:.27rem}
+  #story {padding:1.04rem 0 .94rem}
+  .panel {border-width:3px;box-shadow:inset 0 0 0 3px #ffda8d,0 0 0 3px #ffc25c,0 0 0 6px #d77839,0 0 0 8px #743025,0 0 0 10px var(--edge),0 4px 0 10px #391d2f}
+  .tacks i {width:9px;height:9px;border-width:1px}
+  .tacks i:nth-child(1),.tacks i:nth-child(2) {top:-9px}
+  .tacks i:nth-child(3),.tacks i:nth-child(4) {bottom:-9px}
+  .tacks i:nth-child(odd) {left:-9px}
+  .tacks i:nth-child(even) {right:-9px}
+  .canvas {padding:.92rem .95rem 1.2rem;gap:1.32rem}
+  .portrait {height:clamp(10.1rem,48vw,16rem)}
+  .portrait,.desk-art {border-width:3px;box-shadow:0 0 0 2px #e79243,0 0 0 4px #9b4a26}
+  .nameplate {font-size:1.25rem;min-height:1.8rem;border-width:2px;bottom:-.62rem;padding:.18rem .74rem .28rem;gap:.38rem}
+  .nameplate canvas {width:1rem}
+  .eyebrow,.reading .eyebrow {font-size:.77rem;gap:.62rem}
+  .progress i {height:.63rem;width:1.13rem}
+  .decision h1,.followup .decision h1,.references h1,.policy-intro h1 {font-size:clamp(2.32rem,11.3vw,3.5rem);margin:.33rem 0 .6rem;line-height:.98}
+  .decision .lead,.deck,.reflection p {font-size:1rem;line-height:1.4}
+  .decision blockquote,.sample {font-size:1rem;line-height:1.36;margin:.8rem 0 .94rem;padding:.62rem .74rem}
+  .prompt {font-size:1.66rem;margin-bottom:.57rem}
+  .options {gap:.66rem}
+  .option {padding:.55rem .57rem .68rem;gap:.6rem;min-height:3.1rem;line-height:1.25}
+  .letter {flex-basis:1.65rem;height:1.65rem;font-size:1.3rem}
+  .foot-in {margin:1rem auto 1.15rem;gap:.24rem;align-items:center;max-width:96%;padding:.42rem 1rem}
+  .foot-in p {font-size:.82rem}
+  footer p+p {padding-left:0;border:0}
+  .reading {margin-top:1.1rem;padding:1.34rem 1rem 1.55rem}
+  .reading .actions,.outcome .actions {display:grid;grid-template-columns:1fr}
+  .actions a {font-size:1.46rem;padding:.54rem .85rem .66rem;min-height:2.9rem}
+  .bibliography {margin-top:1.7rem}
+  .bibliography li {padding-block:1rem;grid-template-columns:1.75rem 1fr}
+  .bibliography h2 {font-size:1rem}
+  article p,article dd,.thanks {font-size:1.01rem}
+  .compare {padding:1rem}
+  .compare h3 {font-size:1.66rem}
+  .reports {gap:.55rem}
+  .reports button {font-size:1.37rem;padding:.44rem .58rem;flex-grow:1}
+  .evidence-game fieldset button {padding:.55rem .65rem}
+}
+@media screen and (max-width:374px) {
+  .wrap:not(.foot-in) {width:calc(100% - 2.65rem)}
+  .head-in nav a {padding-inline:.38rem}
+  #motion {width:2rem;padding:0}
+  .decision h1 {font-size:10.5vw}
+  .canvas {padding:.75rem .8rem 1rem}
+}
+.still :is(.breeze canvas,.blink,.second-hand,.glint canvas,.beam,.window-leaves i) {animation-play-state:paused}
+.still .blink {opacity:0!important}
+.still * {transition:none!important}
+@media print {
+  .landscape,.desk-art,.tacks,.nameplate,.evidence-game,.on-screen {display:none!important}
+  #people,#objection,#evidence {break-before:page}
+  #proposal {break-before:auto}
+  .bibliography li {padding:3pt 0}
+  .bibliography p {font-size:9.25pt;line-height:1.24;margin-top:2pt}
+  .bibliography h2 {line-height:1.22}
+  .bibliography h2 a::after {margin-top:1.5pt}
+  .references .deck {line-height:1.25}
+  #evidence p,#review p,#future p {line-height:1.39}
+}
+</style>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true">
+    <div class="breeze"></div>
+  </div>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap head-in">
+      <a class="wordmark" href="#start" aria-label="The Exam Room, start the story again">
+        <canvas class="book" data-sprite="book" aria-hidden="true"></canvas>
+        The Exam Room
+      </a>
+      <div class="toolbar">
+        <nav aria-label="Main menu">
+          <a data-page="story" href="#start">Scenario</a>
+          <a data-page="brief" href="#policy">Policy brief</a>
+          <a data-page="references" href="#sources">Sources</a>
+        </nav>
+        <button type="button" id="motion" aria-label="Pause animations" title="Pause animations">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <section id="story" aria-labelledby="scene-title">
+      <div class="wrap canvas panel">
+        <div class="tacks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="portrait">
+          <div class="picture">
+            <div class="artboard">
+              <img id="student" width="1122" height="1402" src="assets/studentpixel.webp" alt="In a sunny classroom, Maya points to a white earbud as she looks up at the instructor.">
+              <img class="blink" width="1122" height="1402" src="assets/blink.webp" alt="" aria-hidden="true">
+              <div class="window-leaves" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="second-hand" aria-hidden="true"></div>
+              <div class="glint" aria-hidden="true"></div>
+              <div class="beam" aria-hidden="true"></div>
+            </div>
+          </div>
+          <span class="nameplate"><canvas data-sprite="sprout" aria-hidden="true"></canvas>Maya</span>
+        </div>
+        <div class="decision" id="decision">
+          <div class="eyebrow"><span class="progress" aria-hidden="true"><i></i><i></i></span>Decision 1 of 2</div>
+          <h1 id="scene-title" tabindex="-1">Can I wear <em>these?</em></h1>
+          <p class="lead">You’re supervising a college exam. Five minutes before it starts, Maya points to her AirPods.</p>
+          <blockquote>“I use them as hearing aids. I need them to hear your instructions.”</blockquote>
+          <h2 class="prompt">What would you do?</h2>
+          <div class="options">
+            <a href="#remove" class="option"><span class="letter">A</span><span>Ask Maya to take them out.</span></a>
+            <a href="#allow" class="option"><span class="letter">B</span><span>Let her keep them in and start the exam.</span></a>
+            <a href="#check" class="option"><span class="letter">C</span><span>Check her exam arrangements in private.</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="brief" class="wrap reading panel" aria-labelledby="brief-title" hidden>
+  <div class="policy-intro">
+    <div>
+      <div class="eyebrow"><b class="dash"></b>My proposal for college exams</div>
+      <h1 id="brief-title" tabindex="-1">Let students <em>hear.</em></h1>
+      <p class="deck">Colleges should let students use approved wireless earbuds to hear during written exams. Ban calls and media playback, check permission in private, and put every spoken correction in writing.</p>
+      <div class="byline">Shengyuan Guo &nbsp;·&nbsp; INFO 355 &nbsp;·&nbsp; December 10, 2026</div>
+    </div>
+    <div class="desk-art">
+      <img src="assets/deskpixel.webp" id="earbuds" width="1533" height="1026" alt="Two white earbuds rest beside a pencil on an exam paper, with a phone face down nearby.">
+      <div class="glint" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="columns">
+    <aside>
+      <nav aria-label="Policy chapters" class="chapters">
+        <h2>In this brief</h2>
+        <a href="#device">How the earbuds work</a>
+        <a href="#rules">Who sets the rules?</a>
+        <a href="#people">Who bears the cost?</a>
+        <a href="#values">What counts as fair?</a>
+        <a href="#objection">Why risk Bluetooth?</a>
+        <a href="#proposal">My exam rule</a>
+        <a href="#evidence">Test the rule</a>
+        <a href="#review">Due process</a>
+        <a href="#future">What could change?</a>
+        <button type="button" id="print-brief">Print brief &amp; sources</button>
+      </nav>
+    </aside>
+    <article>
+      <section id="device" tabindex="-1">
+        <h2>One pair, two uses</h2>
+        <p>Picture Maya trying to hear the difference between “Table 1” and “Table 2.” Her AirPods Pro 2 have microphones that pick up sound, a chip that processes it, and tiny speakers that play it back. The Hearing Aid feature uses her hearing test results to adjust which sounds get a boost. Bluetooth also lets the same earbuds play a recording from a phone. <a class="cite" href="#source-1" aria-label="Source 1, Apple technical specifications">[1]</a> <a class="cite" href="#source-2" aria-label="Source 2, Apple hearing aid guide">[2]</a></p>
+        <p>One detail changes my answer to Maya. After setup, her earbuds save the hearing settings. They can still help her hear when her phone is out of range. That gives the instructor a practical way to limit incoming audio without taking away the help she uses. <a class="cite" href="#source-2" aria-label="Source 2, Apple hearing aid guide">[2]</a></p>
+        <p>In INFO 355, we learned to look at a physical object, or <strong>artifact</strong>, and the technologies inside it. Here, a rule based on the shape of an earbud treats two very different activities the same way. A teacher can see the white stem, but can’t tell what Maya hears. <a class="cite" href="#source-3" aria-label="Source 3, Technology Policy Design">[3]</a></p>
+      </section>
+      <section id="rules" tabindex="-1">
+        <h2>Who sets the rules?</h2>
+        <p><strong>Apple and the FDA.</strong> Apple designs the settings. In 2024, the U.S. Food and Drug Administration authorized the hearing aid software for compatible AirPods Pro. It is intended for adults 18 and older who feel they have mild to moderate hearing loss. A college still has to decide how to handle exam use. <a class="cite" href="#source-4" aria-label="Source 4, FDA authorization">[4]</a></p>
+        <p><strong>A campus example.</strong> At UW Tacoma, a Disability Resources for Students coordinator approves testing accommodations. A student activates them and talks with the instructor about how they will work. The instructor, department, or testing center can arrange the exam. I would use that division of work for earbuds. <a class="cite" href="#source-5" aria-label="Source 5, UW Tacoma alternative testing">[5]</a></p>
+        <p><strong>A different setting.</strong> The College Board’s fall 2026 SAT Weekend manual allows hearing aids without special approval and lists Bluetooth earbuds among restricted devices. Its guidance for assistive technology asks which features will be used and which will be turned off. <a class="cite" href="#source-6" aria-label="Source 6, SAT coordinator manual">[6]</a> <a class="cite" href="#source-7" aria-label="Source 7, College Board assistive technology">[7]</a></p>
+        <p>Which rule covers earbuds running hearing aid software? These passages leave that question open. I want colleges to answer it before their own exams, while there is still time for students to make a plan.</p>
+      </section>
+      <section id="people" tabindex="-1">
+        <h2>Who pays for seven lost minutes?</h2>
+        <p>In one ending, the office sends Maya’s approval to the wrong instructor. The office can fix an email in seconds. Maya can’t get seven minutes back unless someone with authority changes her finish time.</p>
+        <p><strong>Maya and her classmates</strong> all need a fair test. Maya knows which sounds she misses. A classmate can raise a concern about a device, but has no reason to see her hearing test. I would give students who use hearing support a vote on the campus committee that writes the exam rules. They could flag problems a teacher might miss, like a backup room where spoken directions are hard to hear.</p>
+        <p><strong>The proctor</strong> watches the whole room. Leaving to find an approval means less supervision for everyone. I would give the exam lead authority to restore lost time and require the department to fund backup coverage. The school controls the paperwork, so it should cover the cost of an error.</p>
+      </section>
+      <section id="values" tabindex="-1">
+        <h2>What counts as fair?</h2>
+        <p>In Maya’s class, another student might reasonably ask, “How do I know nobody is listening to answers?” Maya may share that concern. She also wants to hear the same instructions as her classmates and decide who knows about her hearing. This is a <strong>value tension</strong>. The same person can care about access, privacy, and protecting the exam all at once. <a class="cite" href="#source-8" aria-label="Source 8, The Long View">[8]</a></p>
+        <p>In a survey of 155 students at two universities, students who had fewer chances to talk to faculty privately about accommodations reported more discomfort. The survey covered many kinds of support. I would give Maya a private way to ask even if she is the only student in the room wearing earbuds. <a class="cite" href="#source-9" aria-label="Source 9, Smith, Woodhead, and Chin-Newman">[9]</a></p>
+        <div class="compare">
+          <h3>Three ways to handle the same request</h3>
+          <dl>
+            <dt>Ban all earbuds</dt>
+            <dd>Quick to check. Maya may miss a correction or have to buy a second device to get the same help.</dd>
+            <dt>Allow any earbuds</dt>
+            <dd>Less paperwork. A teacher has little guidance when someone receives a call during the test.</dd>
+            <dt>Approve hearing use privately</dt>
+            <dd>Students get help and everyone follows the same limits on outside audio. The college takes on extra work to review requests and fix errors.</dd>
+          </dl>
+        </div>
+        <p>I favor the third option. The exam should measure whether Maya can use the right table. How well she hears a correction across a crowded room should have no effect on her grade.</p>
+      </section>
+      <section id="objection" tabindex="-1">
+        <h2>Why take the risk with Bluetooth?</h2>
+        <p>A teacher could make a strong case for a ban. A second phone could still send audio. Even if Maya puts her own phone away, a proctor watching 80 students can’t hear what comes through her earbuds. A call that goes unnoticed could give one student an unfair advantage. <a class="cite" href="#source-1" aria-label="Source 1, Bluetooth and audio controls">[1]</a></p>
+        <p>That risk is real enough to change my rule. Everyone should put away personal audio sources, and staff should check the approved setup before the exam. That reduces the risk, but it can’t prove what someone heard. A blanket ban puts the cost of that uncertainty on every student who relies on those earbuds, including students who followed every rule.</p>
+        <p><strong>Where I would draw the line.</strong> If a particular setup needs a live audio connection that staff cannot supervise, the college should offer a tested loan device or a supervised room at its own expense. Let the student try it before the exam. If they still can’t hear, the access office needs to find another solution.</p>
+      </section>
+      <section id="proposal" tabindex="-1">
+        <h2>My exam rule</h2>
+        <p><strong>Before the exam,</strong> the student and the access office test the hearing feature with the phone off. If it works, one private approval covers the term. The proctor gets the decision and setup steps. Medical records stay with the office. If the office says no, a second coordinator should explain the decision and review any new information before the test.</p>
+        <p><strong>In the room,</strong> everyone turns off and puts away personal phones, watches, and other audio sources. Students who need a connected device follow a plan agreed on in advance. Calls, recordings, and outside answers are off limits. The instructor writes down every spoken correction for the whole class.</p>
+        <p><strong>If a name is missing,</strong> the proctor calls the exam lead privately. Give the student written instructions if those work for them. If the check takes time, restore every minute lost. When the room must close, offer a supervised space or an equivalent exam at another time without a penalty.</p>
+        <blockquote class="sample">“Hearing support is allowed. Calls and media playback are off limits. If you need to check an arrangement, we can talk privately.”<small>What I would tell the class</small></blockquote>
+        <p><strong>How I would test this rule.</strong> I would invite students who use hearing support to try two short practice exams. One would follow their usual campus arrangements. The other would use my plan. Half the group would try my plan first. Everyone would keep their hearing support in both exams. After a correction to one question, I would check who got the message, how many minutes they lost, and how much staff time each plan took. If my plan took longer without helping more students catch the correction, I would change the approval step before expanding it.</p>
+      </section>
+      <section id="evidence" tabindex="-1">
+        <h2>Would you report Maya?</h2>
+        <p>Maya has approval to use her earbuds for hearing support. A classmate thinks she’s getting answers. <span class="on-screen">Try both versions of the story and see if your decision changes.</span></p>
+        <div class="evidence-game compare">
+          <div class="reports" role="group" aria-label="Choose the evidence to consider">
+            <button type="button" aria-pressed="true" data-report="swipe">A swipe</button>
+            <button type="button" aria-pressed="false" data-report="call">A second phone</button>
+          </div>
+          <p id="observation" aria-live="polite"></p>
+          <fieldset>
+            <legend>What would you do next?</legend>
+            <button type="button" data-response="ask">Ask privately and let her keep working.</button>
+            <button type="button" data-response="refer">Pause her test and refer the incident for review.</button>
+            <button type="button" data-response="switch">Have her switch to a school hearing device.</button>
+          </fieldset>
+          <div class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <p><strong>What can a swipe tell us?</strong> Maya can set her earbuds so that swiping the stem makes nearby voices louder. The proctor can ask what happened. The motion alone can’t tell us what Maya heard. <a class="cite" href="#source-2" aria-label="Source 2, adjusting hearing amplification">[2]</a></p>
+        <p><strong>What changes with a call?</strong> Seeing an active call and hearing Maya read a question gives staff a reason to stop the call and document it. That still leaves two questions. Who was on the line? Did anyone supply an answer?</p>
+        <div class="minor on-screen"><a href="#review">Who reviews the report?</a><a data-return href="#start">Try the scenario</a></div>
+      </section>
+      <section id="review" tabindex="-1">
+        <h2>Due process after a report</h2>
+        <p><strong>How one campus handles it.</strong> UW Tacoma gives a student a chance to review the report, explain what happened, offer evidence, and name witnesses. The conduct officer issues a written decision. The student can request a review within 21 days of being served with that decision. <a class="cite" href="#source-10" aria-label="Source 10, UW Tacoma student conduct process">[10]</a></p>
+        <p><strong>My rule for the exam room.</strong> Due process means Maya gets to hear the claim and answer it before anyone imposes a penalty. The proctor should record the time, the actions they saw, and what others reported separately. A note saying “Maya swiped her earbud” is much easier to check than “Maya cheated.”</p>
+        <p><strong>Who decides?</strong> A conduct officer should share the evidence privately, check Maya’s approval, and hear her side. The college must show that it’s more likely than not that she broke a specific rule. If the only evidence is a swipe, close the case and restore lost time. If the evidence shows an unauthorized call, explain which rule it broke and why the penalty fits.</p>
+        <p><strong>What if the school got it wrong?</strong> Give Maya written reasons and 21 days to ask a different reviewer to correct an error or consider new evidence. If the decision changes, correct the grade and record. If the interruption cost her a fair attempt, offer a new exam without a penalty.</p>
+      </section>
+      <section id="future" tabindex="-1">
+        <h2>What could change?</h2>
+        <p>If a future earbud can play saved audio on its own, putting phones away will do less good. Apple could change a setting in one update. A college might need a whole term to train staff or buy new equipment. Each term, the access office and student volunteers should test new features together and update the instructions for proctors.</p>
+        <p>Next, I would run a one-term trial with departments sharing a backup proctor. Students who use hearing support should vote on whether to continue. That is how I would put <strong>participation</strong> into practice. Track lost time, dismissed reports, and confirmed violations without names. A drop in reports could mean that staff missed more calls. I would also ask proctors privately which cases they couldn’t judge. If a setup repeatedly allows outside audio, review it with its users before the next exam. <a class="cite" href="#source-8" aria-label="Source 8, The Long View">[8]</a></p>
+      </section>
+      <div class="actions"><a class="primary" href="#sources">View sources</a><a class="secondary" data-return href="#start">Try the scenario</a></div>
+    </article>
+  </div>
+</section>
+<section id="references" class="wrap reading references panel" aria-labelledby="source-title" hidden>
+  <div class="eyebrow"><b class="dash"></b>Bibliography</div>
+  <h1 id="source-title" tabindex="-1">Sources <em>&amp; notes</em></h1>
+  <p class="deck">Maya and her classmates are fictional. The policy and trial are proposals for college exams.</p>
+  <ol class="bibliography">
+    <li id="source-1" tabindex="-1"><div><h2><a href="https://support.apple.com/en-us/111834" target="_blank" rel="noopener noreferrer">AirPods Pro 2 with MagSafe Charging Case (USB-C) — Tech Specs</a></h2><p>Apple Support. Microphones, processor, audio controls, and Bluetooth.</p></div></li>
+    <li id="source-2" tabindex="-1"><div><h2><a href="https://support.apple.com/en-us/120992" target="_blank" rel="noopener noreferrer">Use the Hearing Aid feature on your AirPods Pro 2 or AirPods Pro 3</a></h2><p>Apple Support. See “Set up and use the Hearing Aid feature” for how settings work away from a phone.</p></div></li>
+    <li id="source-3" tabindex="-1"><div><h2>Technology Policy Design</h2><p>William Li. INFO 355, University of Washington, Autumn 2026. Week 1b, slides 14–18. Artifacts, technologies, and who has a say in their use.</p></div></li>
+    <li id="source-4" tabindex="-1"><div><h2><a href="https://www.fda.gov/news-events/press-announcements/fda-authorizes-first-over-counter-hearing-aid-software" target="_blank" rel="noopener noreferrer">FDA Authorizes First Over-the-Counter Hearing Aid Software</a></h2><p>U.S. Food and Drug Administration. September 12, 2024. Authorized use and intended users.</p></div></li>
+    <li id="source-5" tabindex="-1"><div><h2><a href="https://www.tacoma.uw.edu/drs/alternative-testing-0" target="_blank" rel="noopener noreferrer">Alternative Testing</a></h2><p>University of Washington Tacoma, Disability Resources for Students. Responsibilities of students, staff, and instructors in arranging exams.</p></div></li>
+    <li id="source-6" tabindex="-1"><div><h2><a href="https://satsuite.collegeboard.org/media/pdf/sat-test-coordinator-manual.pdf#page=38" target="_blank" rel="noopener noreferrer">SAT Weekend Test Coordinator Manual</a></h2><p>College Board. Fall 2026, printed page 35 (PDF page 38). Hearing aids and restrictions on wireless earbuds.</p></div></li>
+    <li id="source-7" tabindex="-1"><div><h2><a href="https://accommodations.collegeboard.org/request-accommodations/provide-documentation/frequently-requested/assistive-technology" target="_blank" rel="noopener noreferrer">Assistive Technology</a></h2><p>College Board, Services for Students with Disabilities. Information about device features, allowed uses, and Bluetooth restrictions.</p></div></li>
+    <li id="source-8" tabindex="-1"><div><h2>The Long View</h2><p>William Li. INFO 355, University of Washington, Autumn 2026. Week 2b, slides 17, 20, and 25. How policies shape participation and manage value tensions.</p></div></li>
+    <li id="source-9" tabindex="-1"><div><h2><a href="https://scholarworks.sjsu.edu/faculty_rsca/2891/" target="_blank" rel="noopener noreferrer">Disclosing Accommodation Needs: Exploring Experiences of Higher Education Students with Disabilities</a></h2><p>Sara A. Smith, Erin Woodhead, and Christina Chin-Newman. <i>International Journal of Inclusive Education</i>, 25(12), 2021, pp. 1358–1374. DOI 10.1080/13603116.2019.1610087.</p></div></li>
+    <li id="source-10" tabindex="-1"><div><h2><a href="https://www.tacoma.uw.edu/student-conduct/process" target="_blank" rel="noopener noreferrer">Student Conduct Process</a></h2><p>University of Washington Tacoma, Student Conduct &amp; Academic Integrity. Steps 3–8 cover the interview, evidence, written decision, and review period.</p></div></li>
+  </ol>
+  <p class="credit">Course acknowledgments</p>
+  <p class="thanks">I used Professor William Li’s examples of value tensions and participation to think through what each person in the exam room stands to lose.</p>
+  <details class="licenses"><summary>Typeface credits and licenses</summary><pre>DM Sans
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+Jersey 10
+Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+
+DM Serif Text
+Copyright 2014 - 2017 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'. Copyright 2019 Google LLC.
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+PREAMBLE The goals of the Open Font License (OFL) are to stimulate
+worldwide development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to provide
+a free and open framework in which fonts may be shared and improved in
+partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves.
+The fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works.  The fonts and derivatives,
+however, cannot be released under any other type of license.  The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+ 
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such.
+This may include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components
+as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole —
+any of the components of the Original Version, by changing formats or
+by porting the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer
+or other person who contributed to the Font Software.
+
+
+PERMISSION & CONDITIONS
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,in
+   Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+   redistributed and/or sold with any software, provided that each copy
+   contains the above copyright notice and this license. These can be
+   included either as stand-alone text files, human-readable headers or
+   in the appropriate machine-readable metadata fields within text or
+   binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+   Name(s) unless explicit written permission is granted by the
+   corresponding Copyright Holder. This restriction only applies to the
+   primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+   Software shall not be used to promote, endorse or advertise any
+   Modified Version, except to acknowledge the contribution(s) of the
+   Copyright Holder(s) and the Author(s) or with their explicit written
+   permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must
+   be distributed entirely under this license, and must not be distributed
+   under any other license. The requirement for fonts to remain under
+   this license does not apply to any document created using the Font
+   Software.
+
+
+ 
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+ 
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.  IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
+DEALINGS IN THE FONT SOFTWARE.
+
+</pre></details>
+  <div class="actions"><a class="primary" href="#policy" id="back-to-policy">Return to the brief</a><a class="secondary" data-return href="#start">Try the scenario</a></div>
+</section>
+
+  </main>
+  <footer>
+    <div class="wrap foot-in">
+      <p><strong>Shengyuan Guo</strong><span aria-hidden="true">·</span>INFO 355</p>
+      <p>University of Washington<span aria-hidden="true">·</span>Autumn 2026</p>
+    </div>
+  </footer>
+  <script>(function startApp() {
+  "use strict";
+
+  const cases = {
+    remove: {
+      heading: "A missed correction",
+      situation: "Maya puts her AirPods away. Ten minutes later, you tell the class to use Table 2 for Question 6. Maya keeps working from Table 1.",
+      quote: "“Sorry, did you say something about Question 6?”",
+      question: "How do you fix it?",
+      paths: [
+        {
+          id: "repeat",
+          action: "Repeat the correction at her desk.",
+          title: "She hears you this time.",
+          result: "Up close, Maya catches the change. She erases two lines of work. The clock has kept running, and the next time you speak from the front, she may miss that too.",
+          lesson: "An individual reminder helps once. It also leaves Maya responsible for noticing what she missed. How can anyone ask about a message they never heard?"
+        },
+        {
+          id: "write",
+          action: "Write the change on the board and restore lost time.",
+          title: "Everyone can check.",
+          result: "You write “Q6 — use Table 2” and give the class two minutes back. Maya fixes her answer. A second student who misunderstood the table number does the same.",
+          lesson: "A written correction makes the same information available twice. It helps the whole room, but Maya may still need hearing support to ask a question or follow a safety announcement."
+        }
+      ]
+    },
+    allow: {
+      heading: "Another hand goes up.",
+      situation: "Maya hears the instructions and gets started. A student in the next row points to the earbuds on his own desk.",
+      quote: "“You said no headphones. Can I wear mine too?”",
+      question: "How do you answer?",
+      paths: [
+        {
+          id: "explain",
+          action: "Tell the class that Maya needs help hearing.",
+          title: "The room goes quiet.",
+          result: "The other student puts his earbuds away. After the exam, Maya tells you she had only meant to share that information with you.",
+          lesson: "Explaining one exception may earn trust quickly. But Maya has lost the choice to tell her classmates herself. A class can understand the rule without hearing her personal story."
+        },
+        {
+          id: "protect",
+          action: "Explain the rule and invite private questions.",
+          title: "A rule for the whole room",
+          result: "You say, “We allow hearing support. Playing outside audio is against the rules. If you need help, please speak to me privately.” The class gets back to work.",
+          lesson: "Maya keeps her privacy. One issue remains. You did not check whether other devices were put away, so the class still has to trust that everyone faces the same limits."
+        }
+      ]
+    },
+    check: {
+      heading: "Her name is missing.",
+      situation: "You step into the hall together. Maya says the access office approved her request. Your copy of the exam list has no entry for her. The other students are ready to begin.",
+      quote: "“I thought the office had already told you.”",
+      question: "What happens while you check?",
+      paths: [
+        {
+          id: "wait",
+          action: "Start the class and have Maya wait for a reply.",
+          title: "Seven minutes lost",
+          result: "The office confirms that the approval went to a different instructor. Maya can use her hearing aids, but the exam has already started. Everyone is due to leave at the same time.",
+          lesson: "Checking the list protects exam rules. Making Maya lose time for a staff error shifts the cost to her. A backup room or a later finish would take planning and another staff member."
+        },
+        {
+          id: "pause",
+          action: "Call the exam lead and protect Maya’s full time.",
+          title: "The clock can wait.",
+          result: "A second staff member gives Maya written instructions and confirms the approval. Maya starts seven minutes late and gets the full exam time. The room is booked for another class, so the staff member stays with her in a nearby room.",
+          lesson: "This protects access and privacy. It also costs staff time and space. A workable rule needs someone on call and a backup plan for a day when every room is full."
+        }
+      ]
+    }
+  };
+
+  const story = document.getElementById("story");
+  const brief = document.getElementById("brief");
+  const references = document.getElementById("references");
+  const panel = document.getElementById("decision");
+  const opening = panel.innerHTML;
+  const storyLink = document.querySelector('[data-page="story"]');
+  const policyLink = document.querySelector('[data-page="brief"]');
+  const sourcesLink = document.querySelector('[data-page="references"]');
+  const firstImage = document.getElementById("student");
+  const originalAlt = firstImage.alt;
+  const originalPhoto = firstImage.src;
+  const deskPhoto = document.getElementById("earbuds");
+  const chapters = [...brief.querySelectorAll(".chapters a")].map(link => link.hash.slice(1));
+  const citations = new Set([...references.querySelectorAll("li[id]")].map(item => item.id));
+  let lastCase = "start";
+  let lastBrief = "policy";
+
+  function choiceMarkup(key, scene) {
+    const options = scene.paths.map((path, i) =>
+      `<a class="option" href="#${key}-${path.id}"><span class="letter">${i === 0 ? "A" : "B"}</span><span>${path.action}</span></a>`
+    ).join("");
+    return `
+      <div class="eyebrow"><span class="progress two" aria-hidden="true"><i></i><i></i></span>Decision 2 of 2</div>
+      <h1 id="scene-title" tabindex="-1">${scene.heading}</h1>
+      <p class="lead">${scene.situation}</p>
+      <blockquote>${scene.quote}</blockquote>
+      <h2 class="prompt">${scene.question}</h2>
+      <div class="options">${options}</div>
+      <div class="minor"><a href="#start">Change my first choice</a></div>`;
+  }
+
+  function outcomeMarkup(key, path) {
+    return `
+      <div class="eyebrow"><span class="dash" aria-hidden="true"></span>One possible outcome</div>
+      <h1 id="scene-title" tabindex="-1">${path.title}</h1>
+      <p class="lead">${path.result}</p>
+      <div class="reflection"><h2>What’s at stake?</h2><p>${path.lesson}</p></div>
+      <div class="actions"><a class="primary" href="#policy">Read my policy</a><a class="secondary" href="#${key}">Try the other response</a></div>
+      <div class="minor"><a href="#start">Start over</a><a href="#evidence">Test the rule on a cheating report</a></div>`;
+  }
+
+  function showScene(route) {
+    const [key, action] = route.split("-");
+    const scene = Object.hasOwn(cases, key) ? cases[key] : undefined;
+    const path = scene?.paths.find(item => item.id === action);
+    lastCase = scene ? (path ? `${key}-${path.id}` : key) : "start";
+    storyLink.href = "#" + lastCase;
+    document.querySelectorAll("[data-return]").forEach(link => {
+      link.href = "#" + lastCase;
+      link.textContent = lastCase === "start" ? "Try the scenario" : "Return to my scenario";
+    });
+    firstImage.src = path ? deskPhoto.src : originalPhoto;
+    firstImage.alt = path ? deskPhoto.alt : originalAlt;
+    story.classList.toggle("outcome", Boolean(path));
+    story.classList.toggle("followup", Boolean(scene));
+    panel.innerHTML = path ? outcomeMarkup(key, path) : scene ? choiceMarkup(key, scene) : opening;
+  }
+
+  function render(moveFocus) {
+    const route = location.hash.slice(1) || "start";
+    if (route === "content") {
+      document.querySelector("main").focus();
+      return;
+    }
+    const isChapter = chapters.includes(route);
+    const isCitation = citations.has(route);
+    const isBrief = route === "policy" || isChapter;
+    const isSources = route === "sources" || isCitation;
+    const active = isBrief ? brief : isSources ? references : story;
+    [story, brief, references].forEach(section => { section.hidden = section !== active; });
+    for (const link of [storyLink, policyLink, sourcesLink]) {
+      if (link.dataset.page === active.id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+
+    if (active === story) showScene(route);
+    if (isBrief) {
+      lastBrief = route;
+      brief.querySelectorAll(".chapters a").forEach(link => {
+        if (link.hash === "#" + route) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    if (isSources) {
+      document.getElementById("back-to-policy").href = "#" + lastBrief;
+    }
+    const title = active.querySelector("h1");
+    document.title = title.textContent + " | The Exam Room · INFO 355";
+    if (moveFocus || isChapter || isCitation) {
+      const target = (isChapter || isCitation) ? document.getElementById(route) : title;
+      target.focus({preventScroll:true});
+      if (isChapter || isCitation) target.scrollIntoView({block:"start"});
+      else window.scrollTo(0, 0);
+    }
+  }
+
+  const reports = {
+    swipe: {
+      observation: "You see Maya slide a finger up one earbud. A classmate whispers, “I think she’s playing answers.” You hear no audio and see no phone.",
+      ask: "Maya says she turned up the sound to hear you. Her setup allows that. Give back any time she lost. With only a swipe and a guess, I would let her finish without filing a report.",
+      refer: "Maya loses time while the proctor writes a report. A fair note would say, “I saw a swipe. A classmate suspected outside audio.” Nothing here shows that she played a recording. I would close the case and restore her time.",
+      switch: "The loaner takes five minutes to set up, and Maya says your voice sounds muffled. Switching a device she has permission to use puts the cost of a classmate’s guess on her. I would let her keep her own earbuds."
+    },
+    call: {
+      observation: "This time you see an active call on a second phone in Maya’s lap. You hear her read Question 6 aloud. Her approval covers hearing support only.",
+      ask: "Asking privately protects Maya’s privacy. But the call is still live, and someone outside the room could hear the exam. I would stop the call now, note what happened, and let Maya explain before any penalty.",
+      refer: "Stop the call and note the time. Write, “I saw an active call and heard Maya read Question 6 aloud.” That supports a review of the call. It doesn’t show that anyone gave her an answer. Keep her hearing support in place.",
+      switch: "Changing earbuds leaves the second phone connected. The exam question could still reach someone else. I would stop the call, put the phone away, and refer the incident for review. Maya still needs to hear the instructions."
+    }
+  };
+  const reportButtons = [...document.querySelectorAll("[data-report]")];
+  const responseButtons = [...document.querySelectorAll("[data-response]")];
+  const observation = document.getElementById("observation");
+  const feedback = document.querySelector(".evidence-game .feedback");
+  let currentReport;
+
+  function chooseReport(key) {
+    if (key === currentReport) return;
+    currentReport = key;
+    reportButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.report === key)));
+    responseButtons.forEach(button => button.setAttribute("aria-pressed", "false"));
+    feedback.textContent = "";
+    observation.textContent = reports[key].observation;
+  }
+  reportButtons.forEach(button => button.addEventListener("click", () => chooseReport(button.dataset.report)));
+  responseButtons.forEach(button => button.addEventListener("click", () => {
+    responseButtons.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+    feedback.textContent = reports[currentReport][button.dataset.response];
+    if (feedback.getBoundingClientRect().bottom > innerHeight - 16) {
+      feedback.scrollIntoView({block:"nearest"});
+    }
+  }));
+  chooseReport("swipe");
+
+  document.querySelector(".skip").addEventListener("click", event => {
+    event.preventDefault();
+    document.querySelector("main").focus();
+  });
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link?.classList.contains("cite")) {
+      lastBrief = link.closest("article section")?.id || lastBrief;
+    }
+    if (link && link.hash === location.hash && !event.defaultPrevented) {
+      event.preventDefault();
+      render(true);
+    }
+  });
+  document.getElementById("print-brief").addEventListener("click", () => window.print());
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", () => render(true));
+  render(false);
+})();
+
+  (function animateRoom() {
+  "use strict";
+
+  const palette = {
+    k: "#45223a", c: "#fff8cc", y: "#ffda64", h: "#ffeb9c",
+    b: "#b0512d", d: "#de7939", o: "#f79e47", f: "#fffdf1",
+    t: "#d9a664", s: "#6f362e", a: "#e88599", g: "#4d9c3e",
+    l: "#bce452", j: "#276048", p: "#ffbdd0", m: "#cf6588"
+  };
+  const sprites = {
+    book: [
+      "...................kk.....",
+      "..................klgk....",
+      "...........kkk...kllgk....",
+      "...........kllk.kllgjk....",
+      "............kglkkggjkk....",
+      ".............kjgjkkk......",
+      "...kkkkkkkk...kjk.kkkkk...",
+      "..kfcffcccckk.kjkkcccfk...",
+      ".kkcchhhhhccckkkchhhcckk..",
+      ".kbccccccccccktccccccckbk.",
+      "kkbfccctttcccktcccttcckbkk",
+      "kdkfcccccctccktccccccckbdk",
+      "kdkfccttcccccktcttttcckbdk",
+      "kdkfcccctttccktccccccckbdk",
+      "kdkfcccccccacktcctttcckbdk",
+      "kdkfctttcccpaktccccccckbdk",
+      "kdkfccttcccakktcctttcckbbk",
+      "kdkccccccccakktccccccckbbk",
+      "kdkttttttccakkccttttttkbbk",
+      "kdkkkkkkkttakkttkkkkkkkbbk",
+      "kbdddddddkkakkkkdddddddbbk",
+      ".kkkkkkkkkkakbbbkkkkkkkkk.",
+      "..........kk.kkk.........."
+    ],
+    sprout: [
+      "........kkkk..",
+      ".......klllgk.",
+      ".kkk..kllglgk.",
+      "klllk.kggggj..",
+      "kglglkjggjk...",
+      ".kjggkjkkk....",
+      "..kkkjk.......",
+      ".....kjk......",
+      ".....kjk......",
+      "......kk......"
+    ],
+    petal: ["....kk.","..kpppk",".kapfpk","kappak.", "kaamk..",".kkk..."],
+    leaf: ["....jjj","..jllgj",".jllgj.","jglgj..","jggj...",".jj...."],
+    shine: ["...y...", "...c...", "..yfy..", "ycfffcy", "..yfy..", "...c...", "...y..."]
+  };
+
+  function drawSprite(canvas) {
+    const rows = sprites[canvas.dataset.sprite];
+    canvas.width = Math.max(...rows.map(row => row.length));
+    canvas.height = rows.length;
+    const pen = canvas.getContext("2d");
+    rows.forEach((row, y) => {
+      [...row].forEach((dot, x) => {
+        if (!palette[dot]) return;
+        pen.fillStyle = palette[dot];
+        pen.fillRect(x, y, 1, 1);
+      });
+    });
+  }
+
+  const breeze = document.querySelector(".breeze");
+  for (let i = 0; i < 14; i++) {
+    const sprite = document.createElement("canvas");
+    sprite.dataset.sprite = i % 2 ? "leaf" : "petal";
+    sprite.style.left = ((i % 2 ? 87 : 0) + (i * 7.45) % 12.5) + "%";
+    sprite.style.setProperty("--sway", (i % 2 ? -1 : 1) * (15 + (i * 13) % 42) + "px");
+    sprite.style.setProperty("--duration", 9 + (i * 3.1) % 8 + "s");
+    sprite.style.setProperty("--delay", -(i * 2.65) + "s");
+    sprite.style.width = (10 + i % 4 * 2) + "px";
+    breeze.append(sprite);
+  }
+  for (const container of document.querySelectorAll(".glint")) {
+    for (let i = 0; i < 3; i++) {
+      const star = document.createElement("canvas");
+      star.dataset.sprite = "shine";
+      container.append(star);
+    }
+  }
+  document.querySelectorAll("[data-sprite]").forEach(drawSprite);
+
+  const motion = document.getElementById("motion");
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  function setMotion(paused) {
+    document.documentElement.classList.toggle("still", paused);
+    const action = paused ? "Play animations" : "Pause animations";
+    motion.setAttribute("aria-label", action);
+    motion.title = action;
+  }
+  setMotion(preference.matches);
+  preference.addEventListener("change", event => setMotion(event.matches));
+  motion.addEventListener("click", () => {
+    setMotion(!document.documentElement.classList.contains("still"));
+  });
+})();
+</script>
+</body>
+</html>
